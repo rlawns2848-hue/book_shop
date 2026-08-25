@@ -1,0 +1,16 @@
+video{
+  /* 웹페이지 전체 높이 100vh */
+  /* 웹 브라우저 너비 100vw*/
+  width: 100vw;
+  position: relative;
+  /* 부모 기준 중앙에서 시작 */
+  left: 50%;
+  /* 비디오 태그 너비의 50%만큼 이동 */
+  transform: translate(-50%);
+
+  /* 이미지나 영상에 강제로 높이, 너비 주면 비율이 깨진다. */
+  height: 500px;
+  object-fit: cover;
+  /* 이미지나 영상이 넘쳤을 때 보여주고 싶은 부분 */
+  object-position: center center;
+}

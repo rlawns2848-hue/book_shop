@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 페이지 제목 원하면 바꾸기 -->
+  <title>Document</title>
+  <!-- 태그 초기화 css -->
+  <link rel="stylesheet" href="/css/layouts/reset.css">
+  <!-- bootstrap 아이콘 사용을 위해 추가 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- 모든 html파일에 적용할 디자인 -->
+  <link rel="stylesheet" href="/css/layouts/common.css">
+  <!-- user_layout.html에 적용할 디자인 -->
+  <link rel="stylesheet" href="/css/layouts/user_layout.css">
+  <!-- user_header.html에 적용할 디자인 -->
+  <link rel="stylesheet" href="/css/layouts/user_header.css">
+  <th:block layout:fragment="content_css"></th:block>
+</head>
+<!-- overflow-x 가로로 넘치는 것 hidden 없앰-->
+<body style="overflow-x: hidden;">
+  <div class="user-container">
+    <div class="user-header">
+      <th:block th:replace="~{layouts/user_header::headerFragment}"></th:block>
+    </div>
+    <div class="user-content">
+      <th:block layout:fragment="content"></th:block>
+    </div>
+  </div>
+
+  <script src="/js/layouts/common.js"></script>
+  <!-- 비동기 사용시 필수적으로 추가해야함 이 script보다 높이 있으면 비동기 못씀 -->
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script>
+  <script src="/js/layouts/user_header.js"></script>
+  <th:block layout:fragment="content_js"></th:block>
+</body>
+</html>

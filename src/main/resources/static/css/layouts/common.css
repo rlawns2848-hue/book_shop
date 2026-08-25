@@ -1,0 +1,284 @@
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+}
+
+/* 모든 파일에 폰트 적용 */
+*{
+  font-family: 'Pretendard';
+}
+
+a{
+  color: black;
+  text-decoration: none;
+}
+
+/* -----모달 디자인------ */
+.modal-overlay{
+  /* 화면을 관통하는 z축 */
+  /* 다른 것보다 위에 뜨기 때문에 제일 앞에 뜬다. */
+  z-index: 100;
+
+  /* fixed 스크롤해도 영향없이 그대로 */
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  /* 주축 정렬 */
+  justify-content: center;
+  /* 교차축 정렬 */
+  align-items: start;
+  /* 보이지 않게 한다. 숨기기, 애니메이션이 적용 안됨*/
+  visibility: hidden;
+
+  background-color: rgb(0, 0, 0, 0.3);
+
+  /* 애니메이션 동작 */
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-small{width: 300px;}
+.modal-normal{width: 500px;}
+.modal-large{width: 700px;}
+
+.modal-box{
+  background-color: white;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 100px;
+  box-shadow: 0 10px 30px rgb(0, 0, 0, 0.2);
+
+  /* 애니메이션 */
+  /* 초기상태 : 작고 위로 살짝 이동*/
+  /* y축으로 위에서 시작*/
+  transform: translateY(-20px) scale(0.9);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.active{
+  visibility: visible;
+  opacity: 1;
+}
+
+/* active활성화 되어있을 때 modal-box클래스 선택 */
+.modal-overlay.active .modal-box{
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.modal-header{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.close-x{
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-content{
+  border-top: 1px solid rgb(230, 230, 230);
+  padding: 12px 0px;
+	margin-bottom: 4px;
+}
+
+.btn-blue{
+	background-color: rgb(144, 202, 249);
+}
+
+.btn-blue:hover{
+	cursor: pointer;
+	background-color: rgb(110, 170, 200);
+}
+
+.input{
+	border: 1px solid rgb(200, 223, 219);
+	border-radius: 4px;
+	font-size: 0.9rem;
+	padding: 4px;
+}
+
+.input:focus{
+	border: 1px solid rgb(133, 150, 243);
+	outline: none;
+}
+/*input의 placeholder 디자인 */
+.input::placeholder{
+  font-size: 0.7rem;
+}
+
+
+/* ----- 버튼 -----*/
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5em;
+  font-weight:700;
+  line-height:1;
+  white-space:nowrap;
+  text-decoration:none;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .05s ease;
+}
+.btn:active{ transform:translateY(1px); }
+.btn:focus-visible{ outline:none; box-shadow:0 0 0 4px rgba(37,104,199,.25); }
+.btn:disabled,
+.btn[disabled]{
+  opacity:.5;
+  cursor:not-allowed;
+  pointer-events:none;
+  transform:none;
+}
+
+/* ---- 버튼 크기 (3종) ---- */
+.btn-sm{ padding:.3rem .7rem;  font-size:.7rem; border-radius:6px; }
+.btn-md{ padding:.45rem .9rem;  font-size:.8rem; border-radius:6px; }
+.btn-lg{ padding:.7rem 1.2rem; font-size:.9rem; border-radius:6px; }
+
+
+/* ---- 버튼 색상 (3종) ---- */
+.btn-primary{
+  background:#2568C7;
+  border-color:#2568C7;
+  color:#FFFFFF;
+}
+.btn-primary:hover{ background:#1B54A8; border-color:#1B54A8; }
+.btn-primary:active{ background:#134586; border-color:#134586; }
+
+.btn-secondary{
+  background:#8FCBF2;
+  border-color:#8FCBF2;
+  color:#123A5E;
+}
+.btn-secondary:hover{ background:#79BEEA; border-color:#79BEEA; }
+
+.btn-outline{
+  background:transparent;
+  border-color:#2568C7;
+  color:#2568C7;
+}
+.btn-outline:hover{
+  background:#2568C7;
+  color:#FFFFFF;
+}
+/* ----- input, select, textarea -----*/
+.form-control{
+  display:block;
+  width:100%;
+  padding:.2rem .5rem;
+  font-size:.9rem;
+  color:#16314E;
+  background:#FFFFFF;
+  border:1px solid #C7DFF4;
+  border-radius:8px;
+  line-height:1.45;
+  transition:border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.form-control::placeholder{ color:#5A7893; }
+.form-control:hover{ border-color:#9CC5E9; }
+.form-control:focus{
+  outline:none;
+  border-color:#2568C7;
+  box-shadow:0 0 0 4px rgba(37,104,199,.25);
+}
+.form-control:disabled{
+  background:#E9F3FC;
+  color:#5A7893;
+  cursor:not-allowed;
+}
+
+select.form-control{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:2.6rem;
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%235A7893' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 1rem center;
+  resize:none;
+}
+
+textarea.form-control{
+  min-height:130px;
+  resize:vertical;
+}
+
+.form-label{
+  display:block;
+  margin:0 0 .4rem;
+  font-size:.8125rem;
+  font-weight:600;
+  color:#5A7893;
+}
+
+/*유효성 검사결과 참일때 거짓일때 p태그 디자인 */
+.validate-p{font-size: 0.7rem;}
+/* 오류일때 */
+.invalid{color: #dc3545;}
+/* 참일때 */
+.valid{color: #198754;}

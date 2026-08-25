@@ -1,0 +1,67 @@
+.user-menu{
+  display: flex;
+  gap: 12px;
+  justify-content: end;
+  margin-bottom: 14px;
+  font-size: 1.2rem;
+}
+.user-menu > li >span{
+  cursor: pointer;
+}
+
+.menu-div{
+  display: flex;
+}
+
+.logo-div{
+  width: 15%;
+  
+}
+.logo{
+  width: 100%;
+  height: 100%;
+  /* 이미지 가로세로 비율 맞추기 */
+  object-position: center center;
+
+}
+
+.menu{
+  width: 85%;
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  padding-right: 180px;
+  /* 얘만 교차축 정렬 */
+  /* align-self: center; */
+  align-items: center;
+  font-size: 1.4rem;
+}
+
+.modal-content > div > p ,
+.modal-content > div > input{
+  margin-bottom: 4px;
+}
+
+.modal-content input{
+  width: 100%;
+}
+.login-btn > button,
+.join-btn > button{
+  margin-top: 4px;
+  width: 100%;
+}
+
+.id-input-div,
+.address-input-div,
+.tel-input-div{
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.gender-input-div{
+  display: flex;
+  justify-content: start;
+  margin-bottom: 4px;
+}
+
