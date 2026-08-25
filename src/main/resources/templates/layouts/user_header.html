@@ -48,19 +48,21 @@
           <i class="bi bi-x-lg"></i>
         </span>
       </div>
-      <div class="modal-content">
-        <div class="id-div">
-          <p>아이디</p>
-          <input type="text" class="form-control" placeholder="아이디">
+      <form>
+        <div class="modal-content">
+          <div class="id-div">
+            <p>아이디</p>
+            <input type="text" class="form-control" name="memId" placeholder="아이디">
+          </div>
+          <div class="pw-div">
+            <p>비밀번호</p>
+            <input type="password" class="form-control" name="memPw" placeholder="비밀번호">
+          </div>
+          <div class="login-btn">
+            <button type="button" class="btn btn-primary btn-md">로그인</button>
+          </div>
         </div>
-        <div class="pw-div">
-          <p>비밀번호</p>
-          <input type="password" class="form-control" placeholder="비밀번호">
-        </div>
-        <div class="login-btn">
-          <button type="button" class="btn btn-primary btn-md">로그인</button>
-        </div>
-      </div>
+      </form>
       <!-- <div class="modal-footer"></div> -->
     </div>
   </div>
@@ -70,20 +72,23 @@
     <div class="modal-box modal-normal">
       <div class="modal-header">
         <h3>회원가입</h3>
+        <!-- X 버튼 -->
         <span class="close-x" onclick="closeModal('#join-modal')">
           <i class="bi bi-x-lg"></i>
         </span>
       </div>
-      <form action="/member/join" method="post">
+      <form action="/member/join" method="post" id="join-form">
         <div class="modal-content">
           <div>
             <p>ID</p>
             <div class="id-input-div">
-              <input type="text" class="form-control" name="memId" id="memId">
+              <input type="text" class="form-control" name="memId" id="memId"
+                     onkeyup="addDisabled()" >
               <button type="button" 
                       class="btn btn-outline btn-md"
                       onclick="checkDupId()">중복검사</button>
             </div>
+            <!-- id유효성 검사 p태그 -->
             <p id="id_p" class="validate-p"></p>
             
           </div>
@@ -91,17 +96,20 @@
             <p>Password</p>
             <input type="password" class="form-control" name="memPw">
           </div>
-          <div class="error" id="error-pw"></div>
+          <!-- id유효성 검사 p태그 -->
+          <p class="validate-p invalid" id="pw-p"></p>
           <div>
             <p>Check Password</p>
-            <input type="password" class="form-control" id="ConfirmPw">
+            <input type="password" class="form-control" id="confirmPw">
           </div>
-          <div class="error" id="error-confirm-pw"></div>
+          <!-- id유효성 검사 p태그 -->
+          <p class="validate-p invalid" id="confirm-pw-p"></p>
           <div>
             <p>Name</p>
             <input type="text" class="form-control" name="memName">
           </div>
-          <div class="error" id="error-name"></div>
+          <!-- id유효성 검사 p태그 -->
+          <p class="validate-p invalid" id="name-p"></p>
           <div>
             <p>Tel</p>
             <div class="tel-input-div">
@@ -113,12 +121,15 @@
               <!--2. 모두 다른 이름으로 해서 받기  -->
             </div>         
           </div>
-          <div class="error" id="error-tel"></div>
+          <!-- id유효성 검사 p태그 -->
+          <p class="validate-p invalid" id="tel-p"></p>
           <div>
             <p>Address</p>
             <div class="address-input-div">
-              <input type="text" class="form-control" name="memAddr">
-              <button type="button" class="btn btn-outline btn-md">검 색</button>
+              <input type="text" class="form-control" name="memAddr" readonly>
+              <button type="button" 
+                      class="btn btn-outline btn-md"
+                      onclick="">검 색</button>
             </div>
             <input type="text" class="form-control" name="addrDetail">
           </div>
@@ -132,7 +143,11 @@
             </div>
           </div>
           <div class="join-btn">
-            <button type="submit" class="btn btn-primary btn-md">JOIN</button>
+            <button type="button" 
+                    class="btn btn-primary btn-md" 
+                    disabled id="join-btn"
+                    onclick="join()">JOIN</button>
+            <!-- 태그에 disabled 넣으면 비활정화 된다.-->
           </div>
         </div>
       </form>

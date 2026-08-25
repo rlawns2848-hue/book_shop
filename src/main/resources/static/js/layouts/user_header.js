@@ -18,16 +18,19 @@ const set_id_p = (result, msg) => {
 }
 
 // 아이디 중복검사 버튼 클릭시 실행 함수 비동기
+// 아이디 중복검사와 유효성 검사 같이 진행
 const checkDupId = () => {
+  //아이디 정규식
+  const idRegex = /^[a-zA-Z0-9]{4,20}$/;
   
-
-  //입력한 아이디
-  const memId = document.querySelector('#memId').value;
+  //회원가입 아이디 input태그에 입력한 값
+  const memId = document.querySelector('#join-modal input[name="memId"]').value;
   //p태그 선택
   const id_p = document.querySelector('#id_p');
   
+  //아이디 유효성 검사 실패 시 실행
   //아이디 입력 여부 확인
-  if(memId === ''){
+  if(!idRegex.test(memId)){
     //p태그에 문구
     // id_p.textContent = '아이디를 입력하지 않았습니다.';
     //p태그에 class 추가 글자 빨간색으로 지정
@@ -36,7 +39,7 @@ const checkDupId = () => {
     //태그.classList.toggle('클래스명') 클래스 없으면 추가, 클래스 있으면 제거
     // id_p.classList.remove('valid');
     // id_p.classList.add('invalid');
-    set_id_p('invalid','아이디를 입력하지 않았습니다.');
+    set_id_p('invalid','아이디는 4~20글자 영문, 숫자만 가능합니다.');
     return;  
   }
 
@@ -51,11 +54,15 @@ const checkDupId = () => {
       // id_p.classList.remove('valid');
       set_id_p('invalid','중복된 아이디입니다.');
     }
-    else{//중복이 아닌 경우
+    else{//중복이 아닌 경우 
       // id_p.textContent = '사용 가능한 아이디입니다.';
       // id_p.classList.add('valid');
       // id_p.classList.remove('invalid');
       set_id_p('valid','사용가능한 아이디입니다.');
+      
+      // 회원가입 버튼 활성화(disabled 속성 제거)
+      const join_btn = document.querySelector('#join-btn');
+      join_btn.removeAttribute('disabled');
     }
     
   })
@@ -64,10 +71,79 @@ const checkDupId = () => {
     console.log('아이디 중복 검사 중 오류 발생!');
   });  
 }
+//회원가입 모달창의 id input값 변경시 실행되는 함수
+const addDisabled = () => {
+  //회원가입 버튼에 disabled속성 추가
+  //setAttribute('속성','속성값')
+  document.querySelector('#join-btn').setAttribute('disabled','');
 
-// 데이터 유효성 검사
+  //id유효성 검사 p태그도 초기화
+  document.querySelector('#id_p').textContent = '';
+}
+
+//회원가입 유효성 검사
+//유효성 검사 성공시 true 리턴
+const joinValidate = () => {
+  //유효성 검사 결과를 저장하는 변수
+  let result = true;
+  
+  //비밀번호 정규식
+  const pwRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,20}$/;
+  //이름 정규식
+  const nameRegex = /^[가-힣]{2,10}$/;
+  //연락처 정규식
+  const telRegex = /^01[016789]-\d{3,4}-\d{4}$/;
+  
+  //회원가입 비밀번호 input태그 value
+  const memPw = document.querySelector('#join-modal input[name="memPw"]').value;
+  //비밀번호 확인
+  const confirmPw = document.querySelector('#confirmPw').value;
+  //이름
+  const memName = document.querySelector('#join-modal input[name="memName"]').value;
+  //연락처
+  const memTel1 = document.querySelector('input[name="memTel1"]').value;
+  const memTel2 = document.querySelector('input[name="memTel2"]').value;
+  const memTel3 = document.querySelector('input[name="memTel3"]').value;
+  //완성된 연락처
+  const memTel = `${memTel1}-${memTel2}-${memTel3}`;
+
+  //비밀번호 유효성 검사 실패시 실행
+  if(!pwRegex.test(memPw)){
+    result = false;
+    document.querySelector('#pw-p').textContent = '비밀번호는 6~20글자, 영문과 숫자 조합만 가능합니다.';
+  }
+  //비번과 비번확인이 일치하지 않을 때 실행
+  if(memPw != confirmPw){
+    result = false;
+    document.querySelector('#confirm-pw-p').textContent = '비밀번호가 일치하지 않습니다.';
+  }
+  //이름 유효성 검사 실패시 실행
+  if(!nameRegex.test(memName)){
+    result = false;
+    document.querySelector('#name-p').textContent ='이름은 2~10글자, 한글만 가능합니다.'
+  }
+  //연락처 유효성 검사 실패시 실행
+  if(!telRegex.test(memTel)){
+    result = false;
+    document.querySelector('#tel-p').textContent = '연락처 정보가 정확하지 않습니다.';
+  }
+
+  return result;
+}
+
 // 회원가입 JOIN 버튼 클릭 시 실행 함수 동기
-const isValidata = () => {
+// 데이터 유효성 검사 및 회원가입 요청
+const join = () => {
+  //유효성 검사
+  const validate_result = joinValidate();
+
+  //유효성 검사 성공시
+  if(validate_result){
+    //submit
+    document.querySelector('#join-form').submit();
+  }
 
 }
+
+
 
