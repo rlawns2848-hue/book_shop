@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layouts/admin_layout}">
+
+<!--이 곳에 link태그로 css파일을 연결하는 코드 작성-->
+<th:block layout:fragment="content_css">
+  <link rel="stylesheet" href="/css/pages/book/book_form.css">
+</th:block>
+
+<!--아래 block에 html 코드 작성-->
+<th:block layout:fragment="content">
+  <!-- 카테고리 등록 -->
+  <div class="reg-container">
+    <form>
+      <div class="category-container">
+        <p>카테고리 등록</p>
+        <div>
+          <span>카테고리명</span>
+          <input type="text" name="categoryName">
+          <button type="button">등록</button>
+        </div>
+        <table>
+          <tr>
+            <td>No</td>
+            <td>카테고리번호</td>
+            <td>카테고리명</td>
+            <td>삭제</td>
+          </tr>
+
+        </table>
+      </div>
+    </form>
+    <!-- 도서 등록  -->
+    <form action="/admin/reg-book" method="post" id="reg-book-form">
+      <div class="book-container">
+        <p>도서 등록</p>
+        <div>
+          <p>도서 카테고리</p>
+          <select name="categoryNo" id="" class="form-control">
+            <option value="" selected>선택</option>
+              <option th:each="category : ${categorys}" 
+                      th:value="${category.categoryNo}" >
+                      [[${category.categoryName}]]</option>
+           
+          </select>
+          <p class="validate-p invalid" id="category-p"></p>
+        </div>
+        <div>
+          <p>도서 제목</p>
+          <input type="text" class="form-control" name="bookName">
+          <p class="validate-p invalid" id="bookName-p"></p>
+        </div>
+        <div>
+          <p>저자</p>
+          <input type="text" class="form-control" name="author">
+          <p class="validate-p invalid" id="author-p"></p>
+        </div>
+        <div>
+          <p>가격</p>
+          <input type="text" class="form-control" name="bookPrice">
+          <p class="validate-p invalid" id="bookPrice-p"></p>
+        </div>
+        <div>
+          <p>재고</p>
+          <input type="text" class="form-control" name="stock">
+          <p class="validate-p invalid" id="stock-p"></p>
+        </div>
+        <div>
+          <p>도서소개글</p>
+          <textarea id="" class="form-control" name="bookInfo"></textarea>
+          <p class="validate-p invalid" id="bookInfo-p"></p>
+        </div>
+        <div >
+          <button type="button" onclick="regBook()" class="btn btn-md btn-primary">도서 등록</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</th:block>
+
+<!--이 곳에 script태그로 js파일을 연결하는 코드 작성-->
+<th:block layout:fragment="content_js">
+  <script src="/js/pages/admin/book_form.js"></script>
+</th:block>
+</html>

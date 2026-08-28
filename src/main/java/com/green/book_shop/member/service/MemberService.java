@@ -27,5 +27,9 @@ public class MemberService {
   public void joinMember(MemberDTO memberDTO){
     memberMapper.joinMember(memberDTO);
   }
+  //로그인
+  public MemberDTO login(MemberDTO memberDTO){
+    return memberMapper.login(memberDTO);
+  }
 
 }

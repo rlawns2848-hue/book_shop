@@ -2,8 +2,21 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org"
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
-  <th:block th:fragment="headerFragment">
-    <p>관리자 헤더</p>
+  <th:block th:fragment="headerFragment">    
+    <div class="header-div">
+        <ul class="admin-menu">
+          <li>
+            <!-- [[${session.loginInfo.memId}]] -->
+            <span>admin</span>
+          </li>
+          <li>
+            <a href="/admin/logout">Logout</a>
+          </li>
+        </ul>
+        
+        <img src="/images/bookmall_logo_200x80.png" class="logo">
+      
+    </div>
   </th:block>
   
 </html>

@@ -45,6 +45,16 @@
     );
   </insert>
 
+  <!--로그인 가능 여부 확인 쿼리-->
+  <select id="login" resultMap="member">
+    SELECT MEM_ID
+      ,MEM_ROLE
+    FROM SHOP_MEMBER
+    WHERE MEM_ID = #{memId}
+    AND MEM_PW = #{memPw}
+  </select>
+
+
 </mapper>
 
 

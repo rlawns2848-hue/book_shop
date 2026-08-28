@@ -282,3 +282,9 @@ textarea.form-control{
 .invalid{color: #dc3545;}
 /* 참일때 */
 .valid{color: #198754;}
+
+.a{
+  color: black;
+  text-decoration: none;
+  
+}

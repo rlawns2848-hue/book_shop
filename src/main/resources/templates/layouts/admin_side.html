@@ -3,7 +3,60 @@
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
   <th:block th:fragment="sideFragment">
-    <p>관리자 사이드</p>
+    <div>
+      <p>
+        <i class="bi bi-house-fill"></i>&nbsp; Home
+      </p>
+    </div>
+    <div>
+      <p>
+        <i class="bi bi-book-fill"></i>&nbsp;도서관리
+      </p>
+      <ul>
+        <li>
+          <i class="bi bi-tags-fill"></i>&nbsp;카테고리관리
+        </li>
+        <li>
+          <i class="bi bi-bookmark-plus-fill"></i>
+          <a href="/admin/book-form">&nbsp;도서등록</a>
+        </li>
+        <li>
+          <i class="bi bi-bookmark-check-fill"></i>&nbsp;도서정보관리
+        </li>
+      </ul>
+    </div>
+    <div>
+      <p>
+        <i class="bi bi-bar-chart-fill"></i>&nbsp;매출관리
+      </p>
+      <ul>
+        <li>
+          <i class="bi bi-bar-chart-line-fill"></i>&nbsp;최근매출정보
+        </li>
+        <li>
+          <i class="bi bi-file-bar-graph-fill"></i>&nbsp;주간매출정보
+        </li>
+        <li>
+          <i class="bi bi-bar-chart-steps"></i>&nbsp;월간매출정보
+        </li>
+      </ul>
+    </div>
+    <div>
+      <p>
+        <i class="bi bi-person-circle"></i>&nbsp;고객관리
+      </p>
+      <ul>
+        <li>
+          <i class="bi bi-person-lines-fill"></i>&nbsp;고객정보조회
+        </li>
+        <li>
+          <i class="bi bi-person-fill-gear"></i>&nbsp;고객정보수정
+        </li>
+        <li>
+          <i class="bi bi-person-fill-check"></i>&nbsp;VIP관리
+        </li>
+      </ul>
+    </div>
   </th:block>
   
 </html>

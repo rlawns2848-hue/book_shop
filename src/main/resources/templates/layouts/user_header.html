@@ -4,14 +4,26 @@
 
   <th:block th:fragment="headerFragment">
     <div class="header-container">
-      <ul class="user-menu">
-        <li>
-          <span onclick="openModal('#login-modal')">login</span>
-        </li>
-        <li>
-          <span onclick="openModal('#join-modal')">join</span>
-        </li>
-      </ul>
+      <!-- 로그인 안 했을 때 -->
+      <th:block th:if="${session.loginInfo == null}">
+        <ul class="user-menu">
+          <li>
+            <span onclick="openModal('#login-modal')">Login</span>
+          </li>
+          <li>
+            <span onclick="openModal('#join-modal')">Join</span>
+          </li>
+        </ul>
+      </th:block>
+      <!-- 로그인 했을 때 -->
+      <th:block th:if="${session.loginInfo != null}">
+        <ul class="user-menu">
+          <li th:text="${session.loginInfo.memId}"></li>
+          <li>
+            <a href="/member/logout">Logout</a>
+          </li>
+        </ul>
+      </th:block>
 
       <div class="menu-div">
         <div class="logo-div">
@@ -48,7 +60,7 @@
           <i class="bi bi-x-lg"></i>
         </span>
       </div>
-      <form>
+      <form action="/member/login" method="post" id="login-form">
         <div class="modal-content">
           <div class="id-div">
             <p>아이디</p>
@@ -58,8 +70,11 @@
             <p>비밀번호</p>
             <input type="password" class="form-control" name="memPw" placeholder="비밀번호">
           </div>
+          <p class="validate-p invalid" ></p>
           <div class="login-btn">
-            <button type="button" class="btn btn-primary btn-md">로그인</button>
+            <button type="button" 
+                    class="btn btn-primary btn-md"
+                    onclick="login()">로그인</button>
           </div>
         </div>
       </form>
@@ -129,7 +144,7 @@
               <input type="text" class="form-control" name="memAddr" readonly>
               <button type="button" 
                       class="btn btn-outline btn-md"
-                      onclick="">검 색</button>
+                      onclick="openPost()">검 색</button>
             </div>
             <input type="text" class="form-control" name="addrDetail">
           </div>

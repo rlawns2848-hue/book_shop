@@ -43,7 +43,7 @@ const checkDupId = () => {
     return;  
   }
 
-  axios.get(`/member/check-dup-id?memId=${memId}`)
+  axios.get(`/member-api/check-dup-id?memId=${memId}`)
   .then((response)=>{
     console.log(response);
     console.log(response.data);
@@ -141,6 +141,77 @@ const join = () => {
   if(validate_result){
     //submit
     document.querySelector('#join-form').submit();
+  }
+
+}
+//카카오 우편 번호 찾기 기능
+//Address의 검색 버튼 클릭하면 주소록이 뜨는 함수
+const openPost = () => {
+  new kakao.Postcode({
+        oncomplete: function(data) {
+          //주소 input에 도로명 주소 삽입한다.
+           document.querySelector('input[name="memAddr"]').value = data.roadAddress;//도로명 주소
+        }
+    }).open();
+}
+
+//로그인 유효성 검사 함수
+//로그인 유효성 검사 성공시 true
+const loginValidate = (memId, memPw) => {
+  let result = true;
+
+  //유효성 검사 결과 문구를 입력할 p태그
+  const pTag = document.querySelector('#login-modal .validate-p');
+  //아이디나 비밀번호를 입력하지 않으면 경고문구 출력
+  if(memId ==='' || memPw ===''){
+    pTag.textContent = '아이디 혹은 비밀번호를 입력하지 않았습니다.';
+    result = false;
+  }
+
+  return result;
+}
+
+//로그인 모달창의 로그인 버튼 클릭시 실행하는 함수
+const login = () =>{
+  //입력한 아이디와 비밀번호
+  const memId = document.querySelector('#login-modal input[name="memId"]').value
+  const memPw = document.querySelector('#login-modal input[name="memPw"]').value
+  //유효성 검사, 로그인 결과 문구를 입력할 p태그
+  const pTag = document.querySelector('#login-modal .validate-p');
+  //유효성 검사
+  const result = loginValidate(memId, memPw);
+  //유효성 섬사 통과 시 비동기 방식으로 로그인
+  if(result){
+    //로그인 결과에 따른 경고메시지 출력 비동기로 해야함.
+    axios.get(`/member-api/login?memId=${memId}&memPw=${memPw}`)
+    .then((response)=>{
+      //리턴되는 데이터 확인
+      console.log(response.data);
+      //로그인한 사람의 권한에 따라 이동 페이지가 다름
+      //로그인 실패시
+      if(response.data === ''){
+        pTag.textContent='아이디 혹은 비밀번호를 잘못 입력했습니다.';
+      }
+      else{//로그인 성공시
+        //일발 회원 user -> 도서 목록페이지
+        if(response.data.memRole === 'USER'){
+          //도서 목록 페이지로 이동
+          location.href='/book/list';
+        }
+        //관리자 admin ->관리자 대시보드 페이지
+        else{
+          //관리자 대시보드 페이지로 이동
+          location.href = '/admin';
+        }
+
+      }
+
+    })
+    .catch((error)=>{
+      console.log('로그인 중 에러 발생!');
+      console.log(error);
+    });
+
   }
 
 }

@@ -13,4 +13,7 @@ public interface MemberMapper {
   //회원가입 쿼리 실행
   public void joinMember(MemberDTO memberDTO);
 
+  //로그인 쿼리 실행
+  public MemberDTO login(MemberDTO memberDTO);
+
 }
