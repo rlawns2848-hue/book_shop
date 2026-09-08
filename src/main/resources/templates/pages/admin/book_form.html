@@ -12,25 +12,45 @@
 <th:block layout:fragment="content">
   <!-- 카테고리 등록 -->
   <div class="reg-container">
-    <form>
-      <div class="category-container">
-        <p>카테고리 등록</p>
-        <div>
-          <span>카테고리명</span>
-          <input type="text" name="categoryName">
-          <button type="button">등록</button>
-        </div>
-        <table>
-          <tr>
-            <td>No</td>
-            <td>카테고리번호</td>
-            <td>카테고리명</td>
-            <td>삭제</td>
-          </tr>
 
+      <div class="category-container">
+        <p class="category-title">카테고리 등록</p>
+        <form action="/admin/reg-category" method="post"   id="category-reg-form">
+          <div class="category-reg-div">
+            <span>카테고리명</span>
+            <input type="text" name="categoryName" class="form-control">
+            <button type="button" onclick="regCategory()" class="btn btn-sm btn-primary">등 록</button>
+          </div>
+          <p class="validate-p invalid" id="categoryName-p"></p>
+        </form>
+        <table class="list-table bg stripe hover center">
+          <colgroup>
+            <col width="10%">
+            <col width="30%">
+            <col width="30%">
+            <col width="30%">
+          </colgroup>
+          <thead>
+            <tr>
+              <td>No</td>
+              <td>카테고리번호</td>
+              <td>카테고리명</td>
+              <td>삭제</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="category, state : ${categorys}">
+              <td th:text ="${#lists.size(categorys) - state.index}"></td>
+              <td th:text="${category.categoryNo}"></td>
+              <td th:text="${category.categoryName}"></td>
+              <td>
+                <button type="button" th:onclick="delCategory([[${category.categoryNo}]])" class="btn btn-primary btn-sm">삭제</button>
+              </td>
+            </tr>
+          </tbody>
         </table>
       </div>
-    </form>
+
     <!-- 도서 등록  -->
     <form action="/admin/reg-book" method="post" id="reg-book-form">
       <div class="book-container">

@@ -1,22 +1,45 @@
 /* 전테 컨테이너 */
 .reg-container{
   display: flex;
-  gap: 20px;
+  gap: 30px;
   align-items: center;
   justify-content: center;
 }
 /* 카테고리 등록 */
 .category-container{
-  width: 500px;
+  width: 600px;
   padding: 12px;  
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
 }
 
-.category-container > p{
+.category-title{
   font-size: 1.3rem;
+  margin-bottom: 10px;
 }
+
+.category-reg-div{
+  margin-bottom: 10px;
+  display: flex;
+  gap: 8px;
+}
+.category-reg-div > span{
+  width: 15%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.category-reg-div > input{
+  width: 70%;
+}
+.category-reg-div button{
+  width: 15%;
+}
+.categoryName-p{
+  margin-bottom: 4px;
+}
+
 /* 도서 등록 */
 .book-container{
   width: 400px;
@@ -24,6 +47,7 @@
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
+  margin-top: 20px;
 }
 
 .book-container > p{

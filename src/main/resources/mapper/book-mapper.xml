@@ -43,7 +43,31 @@
       , #{categoryNo}
     )
   </insert>
+  <!--카테고리 중복 확인 쿼리-->
+  <select id="checkCategory" resultType="String">
+    SELECT
+      CATEGORY_NAME
+    FROM BOOK_CATEGORY
+    WHERE CATEGORY_NAME = #{categoryName}
+  </select>
 
+  <!--카테고리 등록 쿼리-->
+  <insert id="insertCategory">
+    INSERT INTO BOOK_CATEGORY (
+      CATEGORY_NO
+      , CATEGORY_NAME
+    )
+    VALUES (
+      #{categoryNo}
+      ,#{categoryName}
+    )
+  </insert>
+
+  <!--카테고리 삭제 쿼리-->
+  <delete id="deleteCategory">
+    DELETE FROM BOOK_CATEGORY
+    WHERE CATEGORY_NO = #{categoryNo}
+  </delete>
 
 </mapper>
 

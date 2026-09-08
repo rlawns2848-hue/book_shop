@@ -1,3 +1,52 @@
+//카테고리 등록 버튼 클릭시 실행 함수
+const regCategory = () => {
+  if(categoryIsValidate()){
+    const categoryName = document.querySelector('input[name="categoryName"]').value
+    const categoryName_p = document.querySelector('#categoryName-p');
+    //중복 카테고리명인지 확인
+    axios.get(`/admin-api/check-categoryName?categoryName=${categoryName}`)
+   .then((response)=>{
+    console.log(response.data);
+    if(response.data){
+      categoryName_p.textContent = '*카테고리명이 중복됩니다.';
+      return;      
+    }
+    else{
+      //유효성 검사 통과하면 submit()
+    document.querySelector('#category-reg-form').submit();
+    }
+  })
+  .catch((error)=>{
+    console.log('카테고리명 중복 확인 중 오류 발생!');
+    console.log(error)
+  })
+    
+  }
+
+}
+
+//카테고리 등록 데이터 유효성 검사
+const categoryIsValidate = () => {
+  let result = true;
+  //카테고리 등록 데이터
+  const categoryName = document.querySelector('input[name="categoryName"]').value;
+  //경고 메시지 p태그
+  const categoryName_p = document.querySelector('#categoryName-p');
+  //빈 값을 등록할 수 없다.
+  if(categoryName === ''){
+    categoryName_p.textContent = '*카테고리명을 입력하지 않았습니다.';
+    result = false;
+  }
+  
+  return result;
+}
+
+//카테고리 삭제 버튼 클릭시 카테고리 삭제하는 함수
+const delCategory = (categoryNo) => {
+  location.href=`/admin/del-category/${categoryNo}`;
+}
+
+
 //도서등록 버튼 클릭 시 실행 함수
 const regBook =() => {
   //유효성 검사 통과하면 submit
